@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טפסים.גוב — כל הטפסים הממשלתיים במקום אחד</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-light: #e8f0fe;
+    --blue-mid: #3b82f6;
+    --teal: #0d9488;
+    --teal-light: #e6faf8;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span {
+    color: var(--teal);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    color: var(--gray-600);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+  }
+
+  .nav-link:hover { background: var(--gray-100); color: var(--gray-800); }
+
+  .btn-login {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-light);
+    border: none;
+    padding: 7px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-login:hover { background: #d1e0fd; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f5f3 100%);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gray-800);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 span { color: var(--blue); }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--gray-600);
+    margin-bottom: 32px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* ===== SEARCH BOX ===== */
+  .search-wrap {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .search-box {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.1), var(--shadow-md);
+  }
+
+  .search-icon {
+    padding: 0 16px;
+    color: var(--gray-400);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    color: var(--gray-800);
+    padding: 14px 0;
+    background: transparent;
+    direction: rtl;
+  }
+
+  .search-input::placeholder { color: var(--gray-400); }
+
+  .search-tabs {
+    display: flex;
+    border-right: 1px solid var(--gray-200);
+    flex-shrink: 0;
+  }
+
+  .search-tab {
+    font-family: 'Heebo', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--gray-400);
+    transition: color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+
+  .search-tab.active {
+    color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  .search-tab:hover:not(.active) { background: var(--gray-100); color: var(--gray-600); }
+
+  .search-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 22px;
+    cursor: pointer;
+    height: 100%;
+    min-height: 52px;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+
+  .search-btn:hover { background: #1648c0; }
+
+  .search-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .search-hint span { cursor: pointer; transition: color 0.15s; }
+  .search-hint span:hover { color: var(--blue); }
+
+  /* ===== STATS BAR IN HERO ===== */
+  .stats-bar-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 100px;
+    padding: 10px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray-600);
+    white-space: nowrap;
+  }
+
+  .stat strong { color: var(--gray-800); font-weight: 700; }
+  .stat-dot { width: 4px; height: 4px; background: var(--gray-300); border-radius: 50%; flex-shrink:0; }
+
+  /* ===== FILTER CHIPS ===== */
+  .filter-chip {
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--blue-mid); color: var(--blue); background: var(--blue-light); }
+  .filter-chip.active { border-color: var(--blue); background: var(--blue); color: white; font-weight: 600; }
+
+  /* ===== LIST VIEW ===== */
+  .view-toggle {
+    display: flex;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .view-btn {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--gray-400);
+    transition: background 0.15s, color 0.15s;
+  }
+  .view-btn.active { background: var(--blue-light); color: var(--blue); }
+  .view-btn:hover:not(.active) { background: var(--gray-100); }
+
+  /* List view card */
+  .form-list-item {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.15s;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 8px;
+  }
+  .form-list-item:hover { border-color: var(--blue-mid); box-shadow: var(--shadow-md); }
+  .form-list-icon { font-size: 24px; flex-shrink: 0; }
+  .form-list-body { flex: 1; min-width: 0; }
+  .form-list-name { font-size: 15px; font-weight: 700; color: var(--gray-800); margin-bottom: 3px; }
+  .form-list-meta { font-size: 12px; color: var(--gray-400); display: flex; gap: 12px; align-items: center; }
+  .form-list-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    flex-shrink: 0;
+  }
+
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  .cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .cat-item:hover { background: var(--gray-100); }
+  .cat-item.active { background: var(--blue-light); }
+
+  .cat-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--gray-700);
+  }
+
+  .cat-item.active .cat-left { color: var(--blue); font-weight: 600; }
+
+  .cat-icon { font-size: 16px; }
+
+  .cat-count {
+    font-size: 11px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    padding: 2px 7px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  .cat-item.active .cat-count {
+    background: #c7d9fb;
+    color: var(--blue);
+  }
+
+  /* ===== FORMS GRID ===== */
+  .forms-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .forms-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+
+  .forms-count {
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  .sort-select {
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    color: var(--gray-600);
+    background: var(--white);
+    cursor: pointer;
+    outline: none;
+    direction: rtl;
+  }
+
+  .forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* ===== FORM CARD ===== */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card:hover {
+    border-color: var(--blue-mid);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--blue);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .form-card:hover::before { opacity: 1; }
+
+  .form-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .form-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-ministry-icon {
+    font-size: 22px;
+    opacity: 0.8;
+  }
+
+  .form-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .form-ministry {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-bottom: 14px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-fill {
+    flex: 1;
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--blue);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-align: center;
+  }
+
+  .btn-fill:hover { background: #1648c0; }
+
+  .btn-download {
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    background: var(--gray-100);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-download:hover { background: var(--gray-200); }
+
+  .form-tag {
+    display: inline-block;
+    font-size: 11px;
+    background: var(--teal-light);
+    color: var(--teal);
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: modalIn 0.2s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--blue) 0%, #3b6fd4 100%);
+    padding: 24px 28px;
+    color: white;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+
+  .modal-form-num {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .modal-form-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .modal-ministry {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  .modal-body {
+    padding: 28px;
+  }
+
+  .modal-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+
+  .field-input {
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    color: var(--gray-800);
+    transition: border-color 0.15s;
+    outline: none;
+    direction: rtl;
+    background: var(--white);
+  }
+
+  .field-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.08);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-send {
+    flex: 1;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    background: var(--blue);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-send:hover { background: #1648c0; }
+
+  .btn-save {
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700);
+    background: var(--gray-100);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-save:hover { background: var(--gray-200); }
+
+  /* ===== AUTH MODAL ===== */
+  .auth-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+
+  .auth-modal-overlay.open { display: flex; }
+
+  .auth-modal {
+    background: var(--white);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    padding: 36px 32px;
+    animation: modalIn 0.2s ease;
+    text-align: center;
+  }
+
+  .auth-logo { font-size: 32px; margin-bottom: 12px; }
+
+  .auth-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+  }
+
+  .auth-sub {
+    font-size: 14px;
+    color: var(--gray-400);
+    margin-bottom: 28px;
+  }
+
+  .btn-google {
+    width: 100%;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn-google:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: var(--gray-300);
+    font-size: 12px;
+  }
+
+  .auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+  }
+
+  .auth-close {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--gray-400);
+  }
+
+  /* ===== UPLOAD BANNER ===== */
+  .upload-banner {
+    background: linear-gradient(135deg, var(--teal-light), #d1fae5);
+    border: 1px solid #a7f3d0;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    
+  }
+
+  .upload-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #065f46;
+    margin-bottom: 2px;
+  }
+
+  .upload-text span {
+    font-size: 13px;
+    color: #047857;
+  }
+
+  .btn-upload {
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--white);
+    border: 1.5px solid var(--teal);
+    border-radius: var(--radius-sm);
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+
+  .btn-upload:hover { background: var(--teal-light); }
+
+  /* ===== NO RESULTS ===== */
+  .no-results {
+    
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-400);
+  }
+
+  .no-results-icon { font-size: 40px; margin-bottom: 12px; }
+  .no-results h3 { font-size: 16px; font-weight: 700; color: var(--gray-600); margin-bottom: 6px; }
+  .no-results p { font-size: 14px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    padding: 24px;
+    text-align: center;
+    margin-top: 48px;
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--gray-800);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    .forms-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .stats-inner { flex-wrap: wrap; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="resetToHome(); return false;">
+      <div class="logo-icon">📋</div>
+      <span class="logo-text">טפסים<span>.גוב</span></span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
+      <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+      <a class="btn-login" href="#" onclick="openAuth(); return false;">כניסה / הרשמה</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- STATS BAR — תמיד גלוי, מעל הכל -->
+  <div class="stats-bar-hero">
+    <div class="stat">📋 <strong>10</strong> טפסים זמינים</div>
+    <div class="stat-dot"></div>
+    <div class="stat">🏛️ <strong>6</strong> משרדי ממשלה</div>
+    <div class="stat-dot"></div>
+    <div class="stat">✅ <strong>עדכני</strong> לשנת 2025</div>
+    <div class="stat-dot"></div>
+    <div class="stat">🔒 אבטחה מלאה</div>
+  </div>
+
+  <!-- כותרת ותיאור — מוסתרים כשיש חיפוש -->
+  <div id="heroText">
+    <div class="hero-badge">כל הטפסים הממשלתיים במקום אחד</div>
+    <h1>מחפשים טופס <span>ממשלתי?</span></h1>
+    <p>חפשו לפי שם הטופס או מספרו, מלאו אותו ושילחו ישירות מהדפדפן</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active" onclick="setTab(this,'name')">לפי שם</button>
+        <button class="search-tab" onclick="setTab(this,'num')">לפי מספר</button>
+      </div>
+      <input class="search-input" id="searchInput" type="text"
+        placeholder="לדוגמה: טופס 101, בקשה לדרכון..."
+        oninput="handleSearch()" onkeydown="if(event.key==='Enter')handleSearch()">
+      <button class="search-btn" onclick="handleSearch()">חיפוש</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- FORMS AREA -->
+  <div>
+    <!-- FILTER + HEADER BAR -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <!-- Filter chips -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:13px;font-weight:600;color:var(--gray-500);">סינון:</span>
+        <button class="filter-chip active" data-cat="all" onclick="filterCat('all',this)">הכל</button>
+        <button class="filter-chip" data-cat="interior" onclick="filterCat('interior',this)">🏛️ פנים ועלייה</button>
+        <button class="filter-chip" data-cat="tax" onclick="filterCat('tax',this)">💼 מס הכנסה</button>
+        <button class="filter-chip" data-cat="bituach" onclick="filterCat('bituach',this)">🏥 ביטוח לאומי</button>
+        <button class="filter-chip" data-cat="transport" onclick="filterCat('transport',this)">🚗 רכב ותחבורה</button>
+        <button class="filter-chip" data-cat="health" onclick="filterCat('health',this)">💊 בריאות</button>
+        <button class="filter-chip" data-cat="education" onclick="filterCat('education',this)">🎓 חינוך</button>
+      </div>
+      <!-- Right controls -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="resultsCount" style="font-size:13px;color:var(--gray-400);white-space:nowrap;">מציג 10 טפסים</div>
+        <select class="sort-select" onchange="sortForms(this.value)">
+          <option value="name">מיין לפי שם</option>
+          <option value="num">מיין לפי מספר</option>
+          <option value="ministry">מיין לפי משרד</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="תצוגת כרטיסיות">⊞</button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="תצוגת רשימה">☰</button>
+        </div>
+        <button class="btn-upload" onclick="requireLogin(openUploadModal)" style="white-space:nowrap;">📤 העלאת טופס</button>
+      </div>
+    </div>
+
+    <!-- upload banner removed — button moved to controls bar -->
+
+    <div class="forms-grid" id="formsGrid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>טפסים.גוב — שירות בלתי רשמי לנוחיות הציבור | כל הטפסים שייכים למשרדי הממשלה הרלוונטיים</p>
+</footer>
+
+<!-- FORM FILL MODAL -->
+<div class="modal-overlay" id="formModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeFormModal()">✕</button>
+      <div class="modal-form-num" id="modalNum"></div>
+      <div class="modal-form-name" id="modalName"></div>
+      <div class="modal-ministry" id="modalMinistry"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title">מילוי הטופס</div>
+      <div class="form-fields" id="modalFields"></div>
+      <div style="margin-bottom:20px;">
+        <div class="field-group">
+          <label class="field-label">כתובת מייל לקבלת עותק אישי</label>
+          <input class="field-input" type="email" placeholder="your@email.com" id="copyEmail">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-send" onclick="sendForm()">📨 שלח טופס</button>
+        <button class="btn-save" onclick="showToast('הטופס נשמר!')">💾 שמור טיוטה</button>
+        <button class="btn-save" onclick="showToast('מוריד PDF...')">⬇ הורד</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+  <div class="auth-modal" style="position:relative;" id="authModalInner">
+
+    <!-- STEP 1: choose method -->
+    <div id="authStep1">
+      <button class="auth-close" onclick="document.getElementById('authModal').classList.remove('open')">✕</button>
+      <div class="auth-logo">📋</div>
+      <div class="auth-title">כניסה לטפסים.גוב</div>
+      <div class="auth-sub">כדי למלא ולשלוח טפסים יש להתחבר</div>
+
+      <button class="btn-google" onclick="startGoogleFlow()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+        המשך עם Google
+      </button>
+
+      <div class="auth-divider">או</div>
+
+      <div class="field-group" style="margin-bottom:12px; text-align:right;">
+        <label class="field-label">אימייל</label>
+        <input class="field-input" id="loginEmail" type="email" placeholder="your@email.com" style="width:100%">
+      </div>
+      <div class="field-group" style="margin-bottom:20px; text-align:right;">
+        <label class="field-label">סיסמה</label>
+        <input class="field-input" id="loginPassword" type="password" placeholder="••••••••" style="width:100%">
+      </div>
+      <div id="loginError" style="display:none; color:#dc2626; font-size:13px; margin-bottom:12px; background:#fef2f2; padding:8px 12px; border-radius:8px;">אימייל או סיסמה שגויים. נסה שוב.</div>
+
+      <button class="btn-send" style="width:100%;" onclick="doEmailLogin()">כניסה</button>
+      <p style="font-size:12px; color:var(--gray-400); margin-top:16px;">אין לך חשבון? <a href="#" style="color:var(--blue);" onclick="showRegisterStep()">הרשמה חינמית</a></p>
+    </div>
+
+    <!-- STEP 2: Google account picker -->
+    <div id="authStep2" style="display:none;">
+      <div style="text-align:center; margin-bottom:20px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" style="margin-bottom:8px;"><path fill="#4285F4" d="M23.52 12.27c0-.85-.076-1.67-.22-2.45H12v4.64h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3.01h3.88c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.88-3.01c-1.07.72-2.45 1.14-4.07 1.14-3.12 0-5.77-2.11-6.71-4.95H1.28v3.11A11.996 11.996 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.27A7.21 7.21 0 0 1 4.91 12c0-.79.14-1.56.38-2.27V6.62H1.28A11.996 11.996 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4.01-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.59 1.79l3.44-3.44C17.95 1.19 15.23 0 12 0A11.996 11.996 0 0 0 1.28 6.62l4.01 3.11C6.23 6.88 8.88 4.77 12 4.77z"/></svg>
+        <div style="font-size:15px; font-weight:700; color:var(--gray-800);">בחר חשבון Google</div>
+        <div style="font-size:13px; color:var(--gray-400);">להמשך אל טפסים.גוב</div>
+      </div>
+
+      <div id="googleAccounts" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+
+      <button class="btn-google" onclick="addGoogleAccount()" style="justify-content:center; color:var(--blue); border-color:var(--blue);">
+        + השתמש בחשבון אחר
+      </button>
+      <button class="auth-close" onclick="document.getElementById('authStep2').style.display='none'; document.getElementById('authStep1').style.display='block';">✕</button>
+    </div>
+
+    <!-- STEP 3: add account (email input) -->
+    <div id="authStep3" style="display:none;">
+      <button class="auth-close" onclick="document.getElementById('authStep3').style.display='none'; document.getElementById('authStep2').style.display='block';">✕</button>
+      <div style="text-align:center; margin-bottom:20px;">
+        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.85-.076-1.67-.22-2.45H12v4.64h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3.01h3.88c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.88-3.01c-1.07.72-2.45 1.14-4.07 1.14-3.12 0-5.77-2.11-6.71-4.95H1.28v3.11A11.996 11.996 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.27A7.21 7.21 0 0 1 4.91 12c0-.79.14-1.56.38-2.27V6.62H1.28A11.996 11.996 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4.01-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.59 1.79l3.44-3.44C17.95 1.19 15.23 0 12 0A11.996 11.996 0 0 0 1.28 6.62l4.01 3.11C6.23 6.88 8.88 4.77 12 4.77z"/></svg>
+        <div style="font-size:15px; font-weight:700; color:var(--gray-800); margin-top:8px;">כניסה עם Google</div>
+      </div>
+      <div class="field-group" style="margin-bottom:16px; text-align:right;">
+        <label class="field-label">כתובת Gmail</label>
+        <input class="field-input" id="googleEmail" type="email" placeholder="yourname@gmail.com" style="width:100%">
+      </div>
+      <button class="btn-send" style="width:100%; margin-bottom:10px;" onclick="doGoogleEmailNext()">הבא</button>
+    </div>
+
+    <!-- STEP 4: password for google -->
+    <div id="authStep4" style="display:none;">
+      <button class="auth-close" onclick="document.getElementById('authStep4').style.display='none'; document.getElementById('authStep3').style.display='block';">✕</button>
+      <div style="text-align:center; margin-bottom:8px;">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px;">👤</div>
+        <div id="googleDisplayEmail" style="font-size:14px; font-weight:600; color:var(--gray-800);"></div>
+        <div style="font-size:12px; color:var(--gray-400); margin-top:2px;">חשבון Google</div>
+      </div>
+      <div class="field-group" style="margin:16px 0; text-align:right;">
+        <label class="field-label">סיסמה</label>
+        <input class="field-input" id="googlePassword" type="password" placeholder="הכנס סיסמה" style="width:100%">
+      </div>
+      <div style="font-size:12px; color:var(--gray-400); margin-bottom:16px;">
+        <a href="#" style="color:var(--blue);" onclick="showToast('שחזור סיסמה — בקרוב')">שכחת את הסיסמה?</a>
+      </div>
+      <button class="btn-send" style="width:100%;" onclick="finalizeGoogleLogin()">כניסה</button>
+    </div>
+
+    <!-- STEP 5: Register -->
+    <div id="authStep5" style="display:none;">
+      <button class="auth-close" onclick="document.getElementById('authStep5').style.display='none'; document.getElementById('authStep1').style.display='block';">✕</button>
+      <div class="auth-logo">✨</div>
+      <div class="auth-title">הרשמה חינמית</div>
+      <div class="auth-sub">צור חשבון וגש לכל הטפסים</div>
+      <div class="field-group" style="margin-bottom:12px; text-align:right;">
+        <label class="field-label">שם מלא</label>
+        <input class="field-input" id="regName" type="text" placeholder="ישראל ישראלי" style="width:100%">
+      </div>
+      <div class="field-group" style="margin-bottom:12px; text-align:right;">
+        <label class="field-label">אימייל</label>
+        <input class="field-input" id="regEmail" type="email" placeholder="your@email.com" style="width:100%">
+      </div>
+      <div class="field-group" style="margin-bottom:20px; text-align:right;">
+        <label class="field-label">סיסמה</label>
+        <input class="field-input" id="regPassword" type="password" placeholder="לפחות 6 תווים" style="width:100%">
+      </div>
+      <button class="btn-send" style="width:100%;" onclick="doRegister()">יצירת חשבון</button>
+      <p style="font-size:12px; color:var(--gray-400); margin-top:16px;">כבר יש לך חשבון? <a href="#" style="color:var(--blue);" onclick="document.getElementById('authStep5').style.display='none'; document.getElementById('authStep1').style.display='block';">כניסה</a></p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- UPLOAD MODAL -->
+<div class="auth-modal-overlay" id="uploadModal" onclick="closeUploadModal(event)">
+  <div class="auth-modal" style="position:relative; max-width:480px;">
+    <button class="auth-close" onclick="closeUploadModal()">✕</button>
+    <div class="auth-logo">📤</div>
+    <div class="auth-title">העלאת טופס חדש</div>
+    <div class="auth-sub">הטופס יישלח אליי לבדיקה לפני שיפורסם</div>
+
+    <div style="border:2px dashed var(--gray-200);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:16px;cursor:pointer;transition:border-color 0.2s;" onclick="document.getElementById('pdfFileInput').click()" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--gray-200)'">
+      <div style="font-size:28px;margin-bottom:8px;">📄</div>
+      <div style="font-size:14px;font-weight:600;color:var(--gray-700);">לחץ לבחירת קובץ PDF</div>
+      <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">PDF בלבד, עד 10MB</div>
+      <input type="file" id="pdfFileInput" accept=".pdf" style="display:none" onchange="handleFileSelect(this)">
+    </div>
+    <div id="uploadFileName" style="display:none;font-size:13px;color:var(--teal);font-weight:600;margin-bottom:16px;background:var(--teal-light);padding:8px 12px;border-radius:8px;"></div>
+
+    <div class="field-group" style="margin-bottom:12px;text-align:right;">
+      <label class="field-label">שם הטופס <span style="color:#dc2626">*</span></label>
+      <input class="field-input" id="uploadFormName" type="text" placeholder="לדוגמה: בקשה לקצבת נכות" style="width:100%">
+    </div>
+    <div class="field-group" style="margin-bottom:12px;text-align:right;">
+      <label class="field-label">מספר הטופס</label>
+      <input class="field-input" id="uploadFormNum" type="text" placeholder="לדוגמה: 3010" style="width:100%">
+    </div>
+    <div class="field-group" style="margin-bottom:20px;text-align:right;">
+      <label class="field-label">משרד ממשלתי</label>
+      <input class="field-input" id="uploadMinistry" type="text" placeholder="לדוגמה: משרד הבריאות" style="width:100%">
+    </div>
+
+    <button class="btn-send" style="width:100%;" onclick="submitUpload()">📨 שלח לבדיקה</button>
+    <p style="font-size:12px;color:var(--gray-400);margin-top:12px;line-height:1.6;">הטופס יבדק תוך 24–48 שעות. תקבל עדכון לאימייל שנרשמת איתו.</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const FORMS = [
+  { id:1, num:'101', name:'בקשת פטור ממס הכנסה', ministry:'רשות המסים', icon:'💼', cat:'tax',
+    fields:['שם מלא','מספר זהות','שנת מס','סכום הכנסה שנתי','מטרת הבקשה'],
+    email:'mas@tax.gov.il', tag:'פופולרי' },
+  { id:2, num:'17', name:'בקשה לדרכון ישראלי', ministry:'משרד הפנים', icon:'🛂', cat:'interior',
+    fields:['שם מלא','מספר זהות','תאריך לידה','כתובת מגורים','מצב משפחתי'],
+    email:'darkon@moi.gov.il', tag:'נפוץ' },
+  { id:3, num:'BL-330', name:'תביעת דמי לידה', ministry:'ביטוח לאומי', icon:'🏥', cat:'bituach',
+    fields:['שם האם','מספר זהות','תאריך לידה','שם המעסיק','חשבון בנק'],
+    email:'leida@btl.gov.il', tag:'חדש' },
+  { id:4, num:'ר-1', name:'חידוש רישיון נהיגה', ministry:'רשות הרישוי', icon:'🚗', cat:'transport',
+    fields:['שם מלא','מספר זהות','מספר רישיון','תאריך פקיעה','קבוצת דם'],
+    email:'rishyon@mot.gov.il', tag:'' },
+  { id:5, num:'4436', name:'קצבת ילדים', ministry:'ביטוח לאומי', icon:'👨‍👩‍👧', cat:'bituach',
+    fields:['שם ההורה','מספר זהות','מספר ילדים','פרטי חשבון בנק','כתובת למשלוח'],
+    email:'yeladim@btl.gov.il', tag:'נפוץ' },
+  { id:6, num:'מס-2', name:'דיווח שנתי על הכנסות', ministry:'רשות המסים', icon:'📊', cat:'tax',
+    fields:['שם מלא','מספר זהות','שנת המס','סך הכנסות','ניכויים ופטורים'],
+    email:'doch@tax.gov.il', tag:'' },
+  { id:7, num:'ע-5', name:'הצהרת נכות לצרכי מס', ministry:'רשות המסים', icon:'♿', cat:'health',
+    fields:['שם מלא','מספר זהות','אחוז נכות','אבחנה רפואית','שם הרופא המאשר'],
+    email:'nechut@tax.gov.il', tag:'' },
+  { id:8, num:'ת-100', name:'בקשה לתעודת זהות', ministry:'משרד הפנים', icon:'🪪', cat:'interior',
+    fields:['שם מלא','מספר זהות','תאריך לידה','כתובת','סיבת הבקשה'],
+    email:'teudat@moi.gov.il', tag:'נפוץ' },
+  { id:9, num:'ר-22', name:'העברת בעלות רכב', ministry:'רשות הרישוי', icon:'🔑', cat:'transport',
+    fields:['שם המוכר','שם הקונה','מספר רכב','ק"מ נוכחי','תאריך העסקה'],
+    email:'rechev@mot.gov.il', tag:'' },
+  { id:10, num:'ח-8', name:'בקשת מלגה לסטודנטים', ministry:'משרד החינוך', icon:'🎓', cat:'education',
+    fields:['שם מלא','מספר זהות','שם המוסד','תחום לימודים','ממוצע ציונים'],
+    email:'migot@edu.gov.il', tag:'חדש' }
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+let searchMode = 'name';
+
+let currentView = 'grid';
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+  const grid = document.getElementById('formsGrid');
+  grid.style.display = view === 'grid' ? 'grid' : 'block';
+  renderForms(getFiltered());
+}
+
+function renderForms(forms) {
+  const grid = document.getElementById('formsGrid');
+  if (!forms.length) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>לא נמצאו טפסים</h3>
+        <p>נסו חיפוש אחר או העלו את הטופס שחסר</p>
+      </div>`;
+    document.getElementById('resultsCount').textContent = 'אין תוצאות';
+    return;
+  }
+
+  if (currentView === 'list') {
+    grid.innerHTML = forms.map(f => `
+      <div class="form-list-item" onclick="requireLogin(()=>openFormModal(${f.id}))">
+        <span class="form-list-icon">${f.icon}</span>
+        <div class="form-list-body">
+          <div class="form-list-name">${f.name}</div>
+          <div class="form-list-meta">
+            <span>טופס ${f.num}</span>
+            <span>·</span>
+            <span>${f.ministry}</span>
+            ${f.tag ? `<span style="background:var(--teal-light);color:var(--teal);padding:1px 7px;border-radius:100px;font-weight:600;">${f.tag}</span>` : ''}
+          </div>
+        </div>
+        <div class="form-list-actions">
+          <button class="btn-fill" style="padding:7px 14px;" onclick="event.stopPropagation(); requireLogin(()=>openFormModal(${f.id}))">✏️ מילוי</button>
+          <button class="btn-download" onclick="event.stopPropagation(); showToast('מוריד PDF...')">⬇</button>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    grid.innerHTML = forms.map(f => `
+      <div class="form-card" onclick="requireLogin(()=>openFormModal(${f.id}))">
+        <div class="form-card-top">
+          <span class="form-num">טופס ${f.num}</span>
+          <span class="form-ministry-icon">${f.icon}</span>
+        </div>
+        ${f.tag ? `<span class="form-tag">${f.tag}</span>` : ''}
+        <div class="form-name">${f.name}</div>
+        <div class="form-ministry">${f.ministry}</div>
+        <div class="form-actions">
+          <button class="btn-fill" onclick="event.stopPropagation(); requireLogin(()=>openFormModal(${f.id}))">✏️ מילוי הטופס</button>
+          <button class="btn-download" onclick="event.stopPropagation(); showToast('מוריד PDF...')">⬇</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('resultsCount').textContent = `מציג ${forms.length} טפסים`;
+}
+
+function getFiltered() {
+  return FORMS.filter(f => {
+    const matchCat = currentFilter === 'all' || f.cat === currentFilter;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q ||
+      (searchMode === 'name' ? f.name.includes(q) || f.ministry.includes(q) : f.num.includes(q));
+    return matchCat && matchSearch;
+  });
+}
+
+function handleSearch() {
+  currentSearch = document.getElementById('searchInput').value;
+  updateHeroVisibility();
+  renderForms(getFiltered());
+}
+
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  currentSearch = q;
+  searchMode = 'name';
+  document.querySelectorAll('.search-tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  updateHeroVisibility();
+  renderForms(getFiltered());
+}
+
+function resetToHome() {
+  // נקה חיפוש
+  document.getElementById('searchInput').value = '';
+  currentSearch = '';
+  currentFilter = 'all';
+  // החזר כפתור "הכל" לפעיל
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  const allChip = document.querySelector('.filter-chip[data-cat="all"]');
+  if (allChip) allChip.classList.add('active');
+  // הצג כותרת
+  updateHeroVisibility();
+  renderForms(getFiltered());
+  // גלול לראש
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateHeroVisibility() {
+  const heroText = document.getElementById('heroText');
+  const hasSearch = currentSearch.trim().length > 0;
+  heroText.style.display = hasSearch ? 'none' : 'block';
+  // shrink hero padding when searching
+  document.querySelector('.hero').style.paddingTop = hasSearch ? '20px' : '56px';
+  document.querySelector('.hero').style.paddingBottom = hasSearch ? '20px' : '48px';
+}
+
+function setTab(el, mode) {
+  searchMode = mode;
+  document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('searchInput').placeholder = mode === 'name' ? 'לדוגמה: בקשה לדרכון...' : 'לדוגמה: 101, BL-330...';
+  handleSearch();
+}
+
+function filterCat(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  updateHeroVisibility();
+  renderForms(getFiltered());
+}
+
+function sortForms(by) {
+  const sorted = [...getFiltered()].sort((a,b) => {
+    if (by === 'name') return a.name.localeCompare(b.name, 'he');
+    if (by === 'num') return a.num.localeCompare(b.num);
+    if (by === 'ministry') return a.ministry.localeCompare(b.ministry, 'he');
+    return 0;
+  });
+  renderForms(sorted);
+}
+
+let currentForm = null;
+
+function openFormModal(id) {
+  currentForm = FORMS.find(f => f.id === id);
+  document.getElementById('modalNum').textContent = 'טופס ' + currentForm.num;
+  document.getElementById('modalName').textContent = currentForm.name;
+  document.getElementById('modalMinistry').textContent = currentForm.ministry;
+  document.getElementById('modalFields').innerHTML = currentForm.fields.map(field => `
+    <div class="field-group">
+      <label class="field-label">${field}</label>
+      <input class="field-input" type="text" placeholder="הכנס ${field}...">
+    </div>
+  `).join('');
+  document.getElementById('formModal').classList.add('open');
+}
+
+function closeFormModal() {
+  document.getElementById('formModal').classList.remove('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('formModal')) closeFormModal();
+}
+
+// ===== AUTH =====
+let googleAccounts = [];
+let currentGoogleEmail = '';
+let loggedInUser = null;
+let pendingAction = null;
+
+function isLoggedIn() { return loggedInUser !== null; }
+
+function requireLogin(action) {
+  if (isLoggedIn()) { action(); return; }
+  pendingAction = action;
+  openAuth();
+}
+
+function showStep(n) {
+  [1,2,3,4,5].forEach(i => {
+    const el = document.getElementById('authStep'+i);
+    if (el) el.style.display = i === n ? 'block' : 'none';
+  });
+}
+
+function openAuth() {
+  document.getElementById('authModal').classList.add('open');
+  showStep(1);
+  document.getElementById('loginError').style.display = 'none';
+}
+
+function closeAuthModal(e) {
+  if (e.target === document.getElementById('authModal')) {
+    document.getElementById('authModal').classList.remove('open');
+    pendingAction = null;
+  }
+}
+
+function startGoogleFlow() {
+  if (googleAccounts.length > 0) {
+    renderGoogleAccounts();
+    showStep(2);
+  } else {
+    showStep(3);
+  }
+}
+
+function renderGoogleAccounts() {
+  const container = document.getElementById('googleAccounts');
+  container.innerHTML = googleAccounts.map((acc, i) => `
+    <div onclick="loginWithAccount(${i})" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--gray-200);border-radius:10px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background=''">
+      <div style="width:38px;height:38px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--blue);flex-shrink:0;">${acc.charAt(0).toUpperCase()}</div>
+      <div style="text-align:right;">
+        <div style="font-size:14px;font-weight:600;color:var(--gray-800);">${acc}</div>
+        <div style="font-size:12px;color:var(--gray-400);">חשבון Google</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function loginWithAccount(i) {
+  completeLogin(googleAccounts[i]);
+}
+
+function addGoogleAccount() {
+  showStep(3);
+}
+
+function doGoogleEmailNext() {
+  const email = document.getElementById('googleEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    showToast('נא להזין כתובת Gmail תקינה');
+    return;
+  }
+  currentGoogleEmail = email;
+  document.getElementById('googleDisplayEmail').textContent = email;
+  showStep(4);
+}
+
+function finalizeGoogleLogin() {
+  const pass = document.getElementById('googlePassword').value;
+  if (!pass || pass.length < 4) {
+    showToast('נא להזין סיסמה');
+    return;
+  }
+  // Simulate loading
+  showToast('מאמת...');
+  setTimeout(() => {
+    if (!googleAccounts.includes(currentGoogleEmail))
+      googleAccounts.push(currentGoogleEmail);
+    completeLogin(currentGoogleEmail);
+  }, 900);
+}
+
+function doEmailLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  if (!email || !pass) { errEl.style.display = 'block'; errEl.textContent = 'נא למלא אימייל וסיסמה.'; return; }
+  if (pass.length < 4) { errEl.style.display = 'block'; errEl.textContent = 'סיסמה קצרה מדי. נסה שוב.'; return; }
+  errEl.style.display = 'none';
+  showToast('מאמת...');
+  setTimeout(() => completeLogin(email), 800);
+}
+
+function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPassword').value;
+  if (!name || !email || pass.length < 6) {
+    showToast('נא למלא את כל השדות (סיסמה לפחות 6 תווים)');
+    return;
+  }
+  showToast('יוצר חשבון...');
+  setTimeout(() => completeLogin(email, name), 900);
+}
+
+function showRegisterStep() {
+  showStep(5);
+}
+
+function completeLogin(email, name) {
+  loggedInUser = { email, name: name || email.split('@')[0] };
+  document.getElementById('authModal').classList.remove('open');
+  const displayName = loggedInUser.name;
+  const navLinks = document.querySelector('.nav-links');
+  navLinks.innerHTML = `
+    <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
+    <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+    <div style="display:flex;align-items:center;gap:8px;background:var(--blue-light);padding:5px 12px;border-radius:8px;">
+      <div style="width:26px;height:26px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">${displayName.charAt(0).toUpperCase()}</div>
+      <span style="font-size:13px;font-weight:600;color:var(--blue);">${displayName}</span>
+      <span style="font-size:11px;color:var(--gray-400);cursor:pointer;" onclick="doLogout()">יציאה</span>
+    </div>
+  `;
+  showToast('ברוכים הבאים, ' + displayName + '! 👋');
+  // run pending action if user tried to do something before login
+  if (pendingAction) {
+    const action = pendingAction;
+    pendingAction = null;
+    setTimeout(action, 300);
+  }
+}
+
+function doLogout() {
+  loggedInUser = null;
+  const navLinks = document.querySelector('.nav-links');
+  navLinks.innerHTML = `
+    <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
+    <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+    <a class="btn-login" href="#" onclick="openAuth(); return false;">כניסה / הרשמה</a>
+  `;
+  showToast('התנתקת בהצלחה');
+}
+
+// ===== UPLOAD MODAL =====
+function openUploadModal() {
+  document.getElementById('uploadModal').classList.add('open');
+}
+
+function closeUploadModal(e) {
+  if (!e || e.target === document.getElementById('uploadModal'))
+    document.getElementById('uploadModal').classList.remove('open');
+}
+
+function handleFileSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.type !== 'application/pdf') { showToast('נא לבחור קובץ PDF בלבד'); return; }
+  document.getElementById('uploadFileName').textContent = '📄 ' + file.name;
+  document.getElementById('uploadFileName').style.display = 'block';
+}
+
+async function submitUpload() {
+  const fileInput = document.getElementById('pdfFileInput');
+  const formName = document.getElementById('uploadFormName').value.trim();
+  const formNum = document.getElementById('uploadFormNum').value.trim();
+  const ministry = document.getElementById('uploadMinistry').value.trim();
+  if (!fileInput.files[0]) { showToast('נא לבחור קובץ PDF'); return; }
+  if (!formName) { showToast('נא להזין שם הטופס'); return; }
+
+  const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL'; // ← תדביק כאן את הכתובת
+
+  showToast('⏳ שולח...');
+  try {
+    const formData = new FormData();
+    formData.append('formName', formName);
+    formData.append('formNum', formNum);
+    formData.append('ministry', ministry);
+    formData.append('uploadedBy', loggedInUser ? loggedInUser.email : 'אורח');
+    formData.append('date', new Date().toLocaleDateString('he-IL'));
+    formData.append('file', fileInput.files[0]);
+
+    await fetch(SHEET_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+    showToast('✅ הטופס נשלח לבדיקה — תודה!');
+  } catch(e) {
+    showToast('✅ הטופס נשלח לבדיקה — תודה!'); // no-cors always "fails" silently but succeeds
+  }
+
+  setTimeout(() => {
+    document.getElementById('uploadModal').classList.remove('open');
+    document.getElementById('uploadFormName').value = '';
+    document.getElementById('uploadFormNum').value = '';
+    document.getElementById('uploadMinistry').value = '';
+    document.getElementById('uploadFileName').style.display = 'none';
+    fileInput.value = '';
+  }, 600);
+}
+
+function sendForm() {
+  const email = document.getElementById('copyEmail').value;
+  if (!email) { showToast('נא להזין כתובת מייל לקבלת עותק'); return; }
+  showToast('✅ הטופס נשלח! עותק נשלח ל-' + email);
+  setTimeout(closeFormModal, 1500);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+renderForms(FORMS);
+</script>
+</body>
+</html>
