@@ -700,6 +700,7 @@
     background: var(--white);
   }
 
+  .field-input[type], textarea.field-input { font-family: 'Heebo', sans-serif; }
   .field-input:focus {
     border-color: var(--blue);
     box-shadow: 0 0 0 3px rgba(26,86,219,0.08);
@@ -922,6 +923,12 @@
     .stats-inner { flex-wrap: wrap; gap: 12px; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init({ publicKey: "b4aI5h4UMs_vK2xLw" });
+  })();
+</script>
 </head>
 <body>
 
@@ -934,7 +941,7 @@
     </a>
     <div class="nav-links">
       <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
-      <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+      <span class="nav-link" onclick="openContact()">צור קשר</span>
       <a class="btn-login" href="#" onclick="openAuth(); return false;">כניסה / הרשמה</a>
     </div>
   </div>
@@ -1153,6 +1160,36 @@
   </div>
 </div>
 
+
+<!-- CONTACT MODAL -->
+<div class="auth-modal-overlay" id="contactModal" onclick="closeContactModal(event)">
+  <div class="auth-modal" style="position:relative; max-width:480px;">
+    <button class="auth-close" onclick="document.getElementById('contactModal').classList.remove('open')">✕</button>
+    <div class="auth-logo">✉️</div>
+    <div class="auth-title">צור קשר</div>
+    <div class="auth-sub">נחזור אליך בהקדם</div>
+
+    <div class="field-group" style="margin-bottom:12px;text-align:right;">
+      <label class="field-label">שם מלא <span style="color:#dc2626">*</span></label>
+      <input class="field-input" id="contactName" type="text" placeholder="ישראל ישראלי" style="width:100%">
+    </div>
+    <div class="field-group" style="margin-bottom:12px;text-align:right;">
+      <label class="field-label">אימייל <span style="color:#dc2626">*</span></label>
+      <input class="field-input" id="contactEmail" type="email" placeholder="your@email.com" style="width:100%">
+    </div>
+    <div class="field-group" style="margin-bottom:12px;text-align:right;">
+      <label class="field-label">טלפון</label>
+      <input class="field-input" id="contactPhone" type="tel" placeholder="050-0000000" style="width:100%">
+    </div>
+    <div class="field-group" style="margin-bottom:20px;text-align:right;">
+      <label class="field-label">הודעה <span style="color:#dc2626">*</span></label>
+      <textarea class="field-input" id="contactMessage" placeholder="כתוב את הודעתך כאן..." style="width:100%;height:110px;resize:vertical;font-family:Heebo,sans-serif;"></textarea>
+    </div>
+
+    <button class="btn-send" style="width:100%;" onclick="submitContact()">📨 שלח הודעה</button>
+    <p style="font-size:12px;color:var(--gray-400);margin-top:12px;line-height:1.6;">ניתן גם לפנות ישירות למייל: <a href="mailto:ASI6116@gmail.com" style="color:var(--blue);">ASI6116@gmail.com</a></p>
+  </div>
+</div>
 
 <!-- UPLOAD MODAL -->
 <div class="auth-modal-overlay" id="uploadModal" onclick="closeUploadModal(event)">
@@ -1393,6 +1430,49 @@ function closeModal(e) {
   if (e.target === document.getElementById('formModal')) closeFormModal();
 }
 
+// ===== CONTACT =====
+function openContact() {
+  document.getElementById('contactModal').classList.add('open');
+}
+
+function closeContactModal(e) {
+  if (e.target === document.getElementById('contactModal'))
+    document.getElementById('contactModal').classList.remove('open');
+}
+
+async function submitContact() {
+  const name    = document.getElementById('contactName').value.trim();
+  const email   = document.getElementById('contactEmail').value.trim();
+  const phone   = document.getElementById('contactPhone').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+
+  if (!name)    { showToast('נא להזין שם מלא'); return; }
+  if (!email)   { showToast('נא להזין כתובת אימייל'); return; }
+  if (!message) { showToast('נא לכתוב הודעה'); return; }
+
+  showToast('⏳ שולח...');
+
+  try {
+    await emailjs.send('service_connect_mismachi', 'template_x6cf0rb', {
+      from_name:    name,
+      from_email:   email,
+      phone:        phone || 'לא צוין',
+      message:      message,
+      to_email:     'ASI6116@gmail.com',
+      reply_to:     email,
+    });
+    showToast('✅ ההודעה נשלחה! נחזור אליך בהקדם');
+    document.getElementById('contactModal').classList.remove('open');
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactPhone').value = '';
+    document.getElementById('contactMessage').value = '';
+  } catch(err) {
+    showToast('שגיאה בשליחה — נסה שוב או שלח ישירות למייל');
+    console.error(err);
+  }
+}
+
 // ===== AUTH =====
 let googleAccounts = [];
 let currentGoogleEmail = '';
@@ -1517,7 +1597,7 @@ function completeLogin(email, name) {
   const navLinks = document.querySelector('.nav-links');
   navLinks.innerHTML = `
     <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
-    <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+    <span class="nav-link" onclick="openContact()">צור קשר</span>
     <div style="display:flex;align-items:center;gap:8px;background:var(--blue-light);padding:5px 12px;border-radius:8px;">
       <div style="width:26px;height:26px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">${displayName.charAt(0).toUpperCase()}</div>
       <span style="font-size:13px;font-weight:600;color:var(--blue);">${displayName}</span>
@@ -1538,7 +1618,7 @@ function doLogout() {
   const navLinks = document.querySelector('.nav-links');
   navLinks.innerHTML = `
     <span class="nav-link" onclick="showToast('בקרוב!')">מדריך שימוש</span>
-    <span class="nav-link" onclick="showToast('בקרוב!')">צור קשר</span>
+    <span class="nav-link" onclick="openContact()">צור קשר</span>
     <a class="btn-login" href="#" onclick="openAuth(); return false;">כניסה / הרשמה</a>
   `;
   showToast('התנתקת בהצלחה');
